@@ -1,18 +1,21 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import Image from "./Image";
 import Flex from "./Flex";
+import useOpenCard from "../../hooks/useOpenCard";
 import { FaHeart, FaShoppingCart, FaSyncAlt } from "react-icons/fa";
 
-const ProductCard = ({ src, name, price, color, badge, onAddToCart }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const ProductCard = ({ id, src, name, price, color, badge, onAddToCart }) => {
+  const { openCardId, setOpenCardId } = useOpenCard();
+
+  const cardKey = id ?? name;
+  const isOpen = openCardId === cardKey;
 
   const handleImageClick = (e) => {
     const isTouchDevice = window.matchMedia("(hover: none)").matches;
 
     if (isTouchDevice && !isOpen) {
       e.preventDefault();
-      setIsOpen(true);
+      setOpenCardId(cardKey);
     }
   };
 

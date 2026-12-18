@@ -5,13 +5,7 @@ import Container from "../common/Container";
 import Breadcrumb from "../common/Breadcrumb";
 import Gallery from "../product/Gallery";
 import ProductTabs from "../product/ProductTabs";
-import productImage1 from "../../assets/Minimalist Digital Alarm Clock.png";
-import productImage2 from "../../assets/Smart Fitness Tracker.png";
-import productImage3 from "../../assets/Woven Storage Baskets.png";
-import productImage4 from "../../assets/Totoro Plush Toy.png";
 import useCart from "../../hooks/useCart";
-
-const images = [productImage1, productImage2, productImage3, productImage4];
 
 const colors = [
   { name: "Grey", hex: "#B8B8B8" },
@@ -47,7 +41,7 @@ const ProductDetails = () => {
     name: "Basic Crew Neck Tee",
     price: 44,
     color: "Black",
-    image: images[0],
+    image: "",
   };
 
   const [selectedColor, setSelectedColor] = useState(1);
@@ -79,7 +73,7 @@ const ProductDetails = () => {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 pb-20">
-        <Gallery images={[product.image, ...images.slice(1)]} />
+        <Gallery images={[product.image]} />
 
         <div>
           <h2 className="text-[32px] font-bold text-[#262626]">

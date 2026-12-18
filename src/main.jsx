@@ -5,16 +5,17 @@ import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import AuthProvider from "./context/AuthContext.jsx";
 import CartProvider from "./context/CartContext.jsx";
-
+import OpenCardProvider from "./context/OpenCardContext";
 createRoot(document.getElementById("root")).render(
-
- <StrictMode>
-   
+  <StrictMode>
+  
       <AuthProvider>
         <CartProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
+          <OpenCardProvider>
+            <BrowserRouter>
+              <App />
+            </BrowserRouter>
+          </OpenCardProvider>
         </CartProvider>
       </AuthProvider>
    

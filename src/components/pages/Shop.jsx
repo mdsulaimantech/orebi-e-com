@@ -167,6 +167,7 @@ const Shop = () => {
               {visibleProducts.map((product) => (
                 <ProductCard
                   key={product.id}
+                  id={`shop-${product.id}`}
                   src={product.src}
                   name={product.name}
                   price={product.price}
